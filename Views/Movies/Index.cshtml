@@ -1,0 +1,39 @@
+@model IEnumerable<MvcMovie.Models.Movie>
+
+<h1>My Movies</h1>
+
+<form method="get">
+    <input type="text" name="searchString" placeholder="Search title" />
+
+    <select name="yearFilter">
+        <option value="">All Years</option>
+        <option value="2000">2000+</option>
+        <option value="2010">2010+</option>
+        <option value="2020">2020+</option>
+    </select>
+
+    <input type="submit" value="Search" />
+</form>
+
+<table class="table">
+<thead>
+<tr>
+<th>Title</th>
+<th>Release Date</th>
+<th>Genre</th>
+<th>Price</th>
+</tr>
+</thead>
+
+<tbody>
+@foreach (var item in Model)
+{
+<tr>
+<td>@item.Title</td>
+<td>@item.ReleaseDate.ToShortDateString()</td>
+<td>@item.Genre</td>
+<td>@item.Price.ToString("C")</td>
+</tr>
+}
+</tbody>
+</table>
